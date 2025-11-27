@@ -158,7 +158,8 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  height: 100vh;
+  height: calc(100vh - 44px - 80px); /* Full height minus admin bar and bottom toolbar */
+  overflow-y: auto; /* Enable scroll on content-display-wrapper */
 }
 #content-display {
   width: 100%;
@@ -423,7 +424,8 @@ mk code
   flex: 1;
   background-color: #fff;
   box-sizing: border-box;
-  overflow-y: auto;
+  height: 100%; /* Use 100% of parent container, not 100vh */
+  overflow: hidden; /* Remove scroll from main-content */
 }
 
 .dashboard {
@@ -434,6 +436,8 @@ mk code
 
 .dark .main-content {
   background-color: #18181b;
+  height: 100%; /* Use 100% to match parent dashboard height */
+  overflow: hidden; /* Remove scroll from main-content in dark mode too */
 }
 
 .dark #sidebar::after {
