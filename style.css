@@ -225,7 +225,8 @@ body {
   }
   .dark #sidebar {
     background: #23232b !important;
-    border-color: #27272a !important;
+    border-color: #374151 !important;
+    border-right: 2px solid #4b5563 !important;
     color: #e5e7eb !important;
   }
   .dark #sidebar .chapter-header,
@@ -441,7 +442,8 @@ mk code
 }
 
 .dark #sidebar::after {
-  background: transparent;
+  background: #4b5563;
+  width: 2px;
 }
 
 .dark #sidebar i {
