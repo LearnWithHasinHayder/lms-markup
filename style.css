@@ -26,6 +26,28 @@ body {
 .episode.active {
   background-color: #e0f2fe; /* light-blue-100 */
 }
+
+/* Enhanced video highlighting */
+.video.active {
+  background: linear-gradient(90deg, #dbeafe 0%, #bfdbfe 100%);
+  border-left: 4px solid #3b82f6;
+  font-weight: 600;
+  box-shadow: inset 0 1px 3px 0 rgba(59, 130, 246, 0.1);
+}
+
+.video.active h3 {
+  color: #1e40af;
+  font-weight: 700;
+}
+
+.video.active .text-blue-600 {
+  color: #1d4ed8 !important;
+  font-weight: 700;
+}
+
+.video.active:hover {
+  background: linear-gradient(90deg, #bfdbfe 0%, #93c5fd 100%);
+}
 /* Make video full-width with max width and center */
 .video-container {
   width: 100%;
@@ -217,6 +239,27 @@ body {
   .dark .episode.active {
     background-color: #27272a !important;
     color: #fbbf24 !important;
+  }
+
+  /* Dark mode enhanced video highlighting */
+  .dark .video.active {
+    background: linear-gradient(90deg, #1e293b 0%, #334155 100%);
+    border-left: 4px solid #60a5fa;
+    color: #e5e7eb;
+  }
+
+  .dark .video.active h3 {
+    color: #60a5fa;
+    font-weight: 700;
+  }
+
+  .dark .video.active .text-blue-600 {
+    color: #93c5fd !important;
+    font-weight: 700;
+  }
+
+  .dark .video.active:hover {
+    background: linear-gradient(90deg, #334155 0%, #475569 100%);
   }
   .dark .chapter-header:hover,
   .dark .episode:hover {
