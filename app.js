@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', function() {
     const chapters = document.querySelectorAll('.chapter');
-    const episodes = document.querySelectorAll('.episode');
+    const videos = document.querySelectorAll('.video');
     const contentDisplay = document.getElementById('content-display');
     const prevBtn = document.getElementById('prev-btn');
     const nextBtn = document.getElementById('next-btn');
@@ -11,14 +11,14 @@ document.addEventListener('DOMContentLoaded', function() {
     const resizer = document.getElementById('sidebar-resizer');
     const sidebarCloseBtn = document.getElementById('sidebar-close-btn');
 
-    let currentEpisodeIndex = 0;
-    const allEpisodes = Array.from(episodes);
+    let currentVideoIndex = 0;
+    const allVideos = Array.from(videos);
 
-    function loadContent(episode) {
-        const contentType = episode.dataset.contentType;
-        const videoType = episode.dataset.videoType;
-        const resourceUrl = episode.dataset.resourceUrl; //data-resource-url
-        const resourceDownload = episode.dataset.resourceDownload; //data-resource-download
+    function loadContent(video) {
+        const contentType = video.dataset.contentType;
+        const videoType = video.dataset.videoType;
+        const resourceUrl = video.dataset.resourceUrl; //data-resource-url
+        const resourceDownload = video.dataset.resourceDownload; //data-resource-download
         
         contentDisplay.innerHTML = ''; // Clear previous content
 
@@ -31,76 +31,42 @@ document.addEventListener('DOMContentLoaded', function() {
 
         console.log(contentType);
         if (contentType === 'video') {
-            const contentSrc = episode.dataset.contentSrc;
-            const videoTitle = episode.querySelector('h3').innerText;
+            const contentSrc = video.dataset.contentSrc;
+            const videoTitle = video.querySelector('h3').innerText;
             // Try to get a description from a data attribute or fallback to a default
-            const videoDescription = episode.dataset.description || '';
-            // Try to get a detailed notes id from a data attribute
-            const notesId = episode.dataset.notesId;
-            let notesHtml = '';
-            if (notesId) {
-                const notesTemplate = document.getElementById(notesId);
-                if (notesTemplate) {
-                    notesHtml = notesTemplate.innerHTML;
-                }
-            }
-            let iframeHtml = '';
-            console.log(videoType);
-            if (videoType === 'vimeo') {
-                console.log('Loading Vimeo video:', contentSrc);
-                // Vimeo embed
-                iframeHtml = `<iframe src="${contentSrc}" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
-            } else {
-                // Default (YouTube or other)
-                iframeHtml = `<iframe src="${contentSrc}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-            }
+            const videoDescription = video.dataset.description || '';
             contentDisplay.innerHTML = `
                 <div>
                     <div class="video-container bg-black rounded-lg overflow-hidden shadow-lg">
-                        ${iframeHtml}
+                        <iframe src="${contentSrc}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                     </div>
                     <h2 class="text-2xl font-bold mt-6 mb-2 px-4 md:px-8">${videoTitle}</h2>
                     <div class="text-gray-600 text-base px-4 md:px-8 mb-6" id="video-description">${videoDescription}</div>
-                    <div class="video-notes-section px-4 md:px-8 mb-8">
-                        ${notesHtml}
-                    </div>
                 </div>
             `;
-            // Ensure syntax highlighting for code blocks in video notes
-            hljs.highlightAll();
         } 
-        // else if (contentType === 'text') {
-        //     const contentId = episode.dataset.contentId;
-        //     const template = document.getElementById(contentId);
-        //     if (template) {
-        //         contentDisplay.innerHTML = template.innerHTML;
-        //         // After adding the content, tell highlight.js to process it
-        //         hljs.highlightAll();
-        //     } else {
-        //         contentDisplay.innerHTML = `<p class="p-8">Content not found.</p>`;
-        //     }
-        // }
-
+        // Note: Text content will now be handled dynamically via course.json
+        
         // Update download link
         downloadBtn.href = resourceUrl;
 
         // Update active state in sidebar
-        episodes.forEach(ep => ep.classList.remove('active'));
-        episode.classList.add('active');
+        videos.forEach(v => v.classList.remove('active'));
+        video.classList.add('active');
         
         // Update button states
         updateNavButtons();
-        updateCompleteButton(episode);
-        updateBookmarkButton(episode);
+        updateCompleteButton(video);
+        updateBookmarkButton(video);
     }
 
     function updateNavButtons() {
-        prevBtn.disabled = currentEpisodeIndex === 0;
-        nextBtn.disabled = currentEpisodeIndex === allEpisodes.length - 1;
+        prevBtn.disabled = currentVideoIndex === 0;
+        nextBtn.disabled = currentVideoIndex === allVideos.length - 1;
     }
 
-    function updateCompleteButton(episode) {
-        if (episode.classList.contains('completed')) {
+    function updateCompleteButton(video) {
+        if (video.classList.contains('completed')) {
             completeBtn.innerHTML = '<i class="fas fa-check-circle mr-2"></i>Completed';
             completeBtn.classList.add('bg-green-100', 'text-green-700');
             completeBtn.classList.remove('border-green-500', 'text-green-600', 'hover:bg-green-50');
@@ -111,11 +77,11 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
     
-    function updateBookmarkButton(episode) {
+    function updateBookmarkButton(video) {
         const mainBookmarkIcon = bookmarkBtn.querySelector('i');
-        const sidebarBookmarkIcon = episode.querySelector('.fa-bookmark');
+        const sidebarBookmarkIcon = video.querySelector('.fa-bookmark');
 
-        if (episode.classList.contains('bookmarked')) {
+        if (video.classList.contains('bookmarked')) {
             mainBookmarkIcon.classList.replace('far', 'fas');
             mainBookmarkIcon.classList.add('text-blue-600');
             sidebarBookmarkIcon.classList.replace('far', 'fas');
@@ -128,9 +94,9 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
 
-    function openChapterForEpisode(episode) {
-        // Find the parent chapter of the episode
-        const parentChapter = episode.closest('.chapter');
+    function openChapterForVideo(video) {
+        // Find the parent chapter of the video
+        const parentChapter = video.closest('.chapter');
         if (!parentChapter) return;
         chapters.forEach((chapter) => {
             if (chapter === parentChapter) {
@@ -183,28 +149,28 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Episode click functionality
-    allEpisodes.forEach((episode, index) => {
-        episode.addEventListener('click', (e) => {
-            // Prevent toggling bookmark when clicking the main episode body
+    // Video click functionality
+    allVideos.forEach((video, index) => {
+        video.addEventListener('click', (e) => {
+            // Prevent toggling bookmark when clicking the main video body
             if (e.target.closest('.fa-bookmark')) {
                 return;
             }
-            currentEpisodeIndex = index;
-            loadContent(episode);
+            currentVideoIndex = index;
+            loadContent(video);
             closeSidebar(); // Hide sidebar on mobile after click
         });
 
         // Sidebar bookmark toggle
-        const bookmarkIcon = episode.querySelector('.fa-bookmark');
+        const bookmarkIcon = video.querySelector('.fa-bookmark');
         bookmarkIcon.addEventListener('click', (e) => {
-            e.stopPropagation(); // Prevent episode from loading again
-            episode.classList.toggle('bookmarked');
+            e.stopPropagation(); // Prevent video from loading again
+            video.classList.toggle('bookmarked');
             
-            if(episode.classList.contains('active')) {
-               updateBookmarkButton(episode);
+            if(video.classList.contains('active')) {
+               updateBookmarkButton(video);
             } else {
-               if (episode.classList.contains('bookmarked')) {
+               if (video.classList.contains('bookmarked')) {
                    bookmarkIcon.classList.replace('far', 'fas');
                    bookmarkIcon.classList.add('text-blue-600');
                } else {
@@ -217,35 +183,35 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Navigation button functionality
     prevBtn.addEventListener('click', () => {
-        if (currentEpisodeIndex > 0) {
-            currentEpisodeIndex--;
-            const episode = allEpisodes[currentEpisodeIndex];
-            openChapterForEpisode(episode);
-            loadContent(episode);
+        if (currentVideoIndex > 0) {
+            currentVideoIndex--;
+            const video = allVideos[currentVideoIndex];
+            openChapterForVideo(video);
+            loadContent(video);
         }
     });
 
     nextBtn.addEventListener('click', () => {
-        if (currentEpisodeIndex < allEpisodes.length - 1) {
-            currentEpisodeIndex++;
-            const episode = allEpisodes[currentEpisodeIndex];
-            openChapterForEpisode(episode);
-            loadContent(episode);
+        if (currentVideoIndex < allVideos.length - 1) {
+            currentVideoIndex++;
+            const video = allVideos[currentVideoIndex];
+            openChapterForVideo(video);
+            loadContent(video);
         }
     });
 
     // Control buttons functionality
     completeBtn.addEventListener('click', () => {
-        const currentEpisode = allEpisodes[currentEpisodeIndex];
-        currentEpisode.classList.toggle('completed');
-        updateCompleteButton(currentEpisode);
+        const currentVideo = allVideos[currentVideoIndex];
+        currentVideo.classList.toggle('completed');
+        updateCompleteButton(currentVideo);
         updateAdminBar();
     });
 
     bookmarkBtn.addEventListener('click', () => {
-        const currentEpisode = allEpisodes[currentEpisodeIndex];
-        currentEpisode.classList.toggle('bookmarked');
-        updateBookmarkButton(currentEpisode);
+        const currentVideo = allVideos[currentVideoIndex];
+        currentVideo.classList.toggle('bookmarked');
+        updateBookmarkButton(currentVideo);
     });
 
     // Admin bar logic
@@ -254,9 +220,9 @@ document.addEventListener('DOMContentLoaded', function() {
         // const username = 'john.doe';
         // document.getElementById('admin-bar-username').innerHTML = `<i class="fas fa-user-circle mr-1"></i> ${username}`;
         // Calculate percentage complete
-        const totalEpisodes = allEpisodes.length;
-        const completedEpisodes = allEpisodes.filter(ep => ep.classList.contains('completed')).length;
-        const percent = totalEpisodes > 0 ? Math.round((completedEpisodes / totalEpisodes) * 100) : 0;
+        const totalVideos = allVideos.length;
+        const completedVideos = allVideos.filter(v => v.classList.contains('completed')).length;
+        const percent = totalVideos > 0 ? Math.round((completedVideos / totalVideos) * 100) : 0;
         document.getElementById('admin-bar-percentage').textContent = percent + '%';
     }
     // Update on load and when marking complete
@@ -283,17 +249,17 @@ document.addEventListener('DOMContentLoaded', function() {
     function setSidebarInitial() {
         if (isMobile()) {
             sidebar.classList.remove('open');
-            // Show first episode content on mobile
-            if (allEpisodes.length > 0) {
-                currentEpisodeIndex = 0;
-                loadContent(allEpisodes[0]);
+            // Show first video content on mobile
+            if (allVideos.length > 0) {
+                currentVideoIndex = 0;
+                loadContent(allVideos[0]);
             }
         } else {
             sidebar.classList.add('open');
-            // Show first episode content on desktop
-            if (allEpisodes.length > 0) {
-                currentEpisodeIndex = 0;
-                loadContent(allEpisodes[0]);
+            // Show first video content on desktop
+            if (allVideos.length > 0) {
+                currentVideoIndex = 0;
+                loadContent(allVideos[0]);
             }
         }
     }
