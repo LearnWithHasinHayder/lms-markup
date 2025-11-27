@@ -1,0 +1,171 @@
+{
+  "course": {
+    "title": "Getting Started with Design",
+    "description": "A comprehensive course on design principles and UI patterns",
+    "chapters": [
+      {
+        "id": 1,
+        "title": "Chapter 1: Introduction",
+        "videos": [
+          {
+            "id": 1,
+            "number": 1,
+            "title": "Welcome to the Course: What to Expect",
+            "duration": "5:32",
+            "contentType": "video",
+            "videoType": "youtube",
+            "videoUrl": "https://www.youtube.com/embed/LXb3EKWsInQ",
+            "resourceUrl": "#download-link-1",
+            "description": "Introduction to the course structure and what you'll learn",
+            "content": "<div class=\"rich-content\"><h3 class=\"text-xl font-semibold mb-2\">Video Notes & Resources</h3><p class=\"mb-2\">This video introduces the course and what you can expect to learn. Here are some key points and resources:</p><ul class=\"list-disc pl-6 mb-4\"><li>Understand the course structure and objectives.</li><li>Meet your instructor and learn about their background.</li><li>Overview of the tools and resources provided.</li></ul><img src=\"https://placehold.co/600x250/bae6fd/0c4a6e?text=Sample+Course+Diagram\" alt=\"Sample Course Diagram\" class=\"my-6 rounded-lg shadow\" /><h4 class=\"font-semibold mt-4 mb-1\">Sample Code</h4><pre><code class=\"language-javascript\">// Example JavaScript code for a greetingfunction greet(name) {    return `Hello, ${name}!`;}console.log(greet('World'));</code></pre><h4 class=\"font-semibold mt-4 mb-1\">Downloadable Materials</h4><ul class=\"list-disc pl-6 mb-4\"><li><a href=\"#\" class=\"text-blue-600 underline\">Course Slides (PDF)</a></li><li><a href=\"#\" class=\"text-blue-600 underline\">Sample Project Files</a></li></ul><h4 class=\"font-semibold mt-4 mb-1\">Further Reading</h4><ul class=\"list-disc pl-6\"><li><a href=\"https://developer.mozilla.org/\" target=\"_blank\" class=\"text-blue-600 underline\">MDN Web Docs</a></li><li><a href=\"https://www.smashingmagazine.com/\" target=\"_blank\" class=\"text-blue-600 underline\">Smashing Magazine</a></li></ul></div>",
+            "hasDownload": false
+          },
+          {
+            "id": 2,
+            "number": 2,
+            "title": "Core Principles of Good Design and User Experience",
+            "duration": "12:15",
+            "contentType": "text",
+            "videoUrl": "https://www.youtube.com/embed/1La4QzGeaaQ",
+            "resourceUrl": "#download-link-2",
+            "content": "<div class=\"rich-content p-4 md:p-8\"><h2>Core Principles of Good Design</h2><p>This video covers the fundamental principles of design. We will explore concepts like balance, contrast, hierarchy, and repetition. Understanding these principles is crucial for creating visually appealing and effective designs.</p><img src=\"https://placehold.co/800x400/e2e8f0/475569?text=Design+Principle+Diagram\" alt=\"Diagram of design principles\" /><p>For more in-depth reading, check out <a href=\"#\" target=\"_blank\">this article on Smashing Magazine</a>. It provides excellent examples.</p><p>Here is an example of how you might structure your HTML for a card component:</p><pre><code class=\"language-html\"><div class=\"card\">  <img src=\"image.jpg\" alt=\"Card Image\">  <div class=\"card-content\">    <h3>Card Title</h3>    <p>Some descriptive text about the card.</p>  </div></div></code></pre></div>",
+            "hasDownload": false
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "title": "Chapter 2: Advanced Topics",
+        "videos": [
+          {
+            "id": 3,
+            "number": 1,
+            "title": "Advanced Topic 1: Typography",
+            "duration": "8:45",
+            "contentType": "text",
+            "videoUrl": "https://www.youtube.com/embed/sByzHoiYFX0",
+            "resourceUrl": "#download-link-3",
+            "content": "<div class=\"rich-content p-4 md:p-8\"><h2>Advanced Topic 1: Typography</h2><p>This video explores typography in depth, covering font pairings, line height, and kerning to create beautiful and readable text layouts. Typography is crucial for effective design and user experience.</p><img src=\"https://placehold.co/800x400/f3e8ff/6b46c1?text=Typography+Examples\" alt=\"Typography Examples\" /><p>Key principles:</p><ul class=\"list-disc pl-6\"><li>Hierarchy through size and weight</li><li>Readability and legibility</li><li>Consistency in spacing</li><li>Proper contrast ratios</li></ul></div>",
+            "hasDownload": false
+          },
+          {
+            "id": 4,
+            "number": 2,
+            "title": "Advanced Topic 2: Animation",
+            "duration": "10:20",
+            "contentType": "video",
+            "videoType": "youtube",
+            "videoUrl": "https://www.youtube.com/embed/HZHHBwzmJLk",
+            "resourceUrl": "#download-link-5",
+            "content": "<div class=\"rich-content p-4 md:p-8\"><h2>Animation in Design</h2><p>This video covers the principles of animation and how to apply them effectively in user interfaces. Animation enhances user experience when used thoughtfully.</p><h3>Key Animation Principles:</h3><ul class=\"list-disc pl-6\"><li>Easing and timing functions</li><li>Stagger animations for lists</li><li>Micro-interactions for feedback</li><li>Loading states and progress indicators</li></ul><h3>CSS Animation Example:</h3><pre><code class=\"language-css\">.fade-in {\n  animation: fadeIn 0.3s ease-in-out;\n}\n\n@keyframes fadeIn {\n  from { opacity: 0; }\n  to { opacity: 1; }\n}</code></pre></div>",
+            "hasDownload": false
+          },
+          {
+            "id": 5,
+            "number": 3,
+            "title": "Advanced Topic 3: Color Theory",
+            "duration": "6:30",
+            "contentType": "text",
+            "videoUrl": "https://www.youtube.com/embed/QJ3aK5d-q2s",
+            "resourceUrl": "#download-link-8",
+            "content": "<div class=\"rich-content p-4 md:p-8\"><h2>Color Theory Fundamentals</h2><p>This video explores the fundamentals of color theory and how to use color effectively in your designs. Understanding color relationships and psychology is essential for creating harmonious designs.</p><img src=\"https://placehold.co/800x400/fed7d7/742a2a?text=Color+Wheel\" alt=\"Color Wheel\" /><h3>Color Harmony Techniques:</h3><ul class=\"list-disc pl-6\"><li>Complementary colors for high contrast</li><li>Analogous colors for harmony</li><li>Triadic colors for balance</li><li>Monochromatic for simplicity</li></ul><h3>Accessibility Considerations:</h3><p>Always ensure sufficient contrast ratios (4.5:1 minimum for normal text) to meet WCAG guidelines.</p></div>",
+            "hasDownload": false
+          },
+          {
+            "id": 6,
+            "number": 4,
+            "title": "Advanced Topic 4: Responsive Design",
+            "duration": "11:05",
+            "contentType": "video",
+            "videoType": "youtube",
+            "videoUrl": "https://www.youtube.com/embed/srvUrASJn0U",
+            "resourceUrl": "#download-link-9",
+            "content": "<div class=\"rich-content p-4 md:p-8\"><h2>Responsive Design Principles</h2><p>This video covers responsive design strategies to ensure your applications work seamlessly across all device sizes. Learn fluid grids, flexible images, and media queries.</p><h3>Key Responsive Techniques:</h3><ul class=\"list-disc pl-6\"><li>Mobile-first approach</li><li>Flexible grid systems (CSS Grid, Flexbox)</li><li>Responsive images with srcset</li><li>Viewport meta tags</li></ul><h3>CSS Example:</h3><pre><code class=\"language-css\">.container {\n  width: 100%;\n  max-width: 1200px;\n  margin: 0 auto;\n  padding: 0 1rem;\n}\n\n@media (min-width: 768px) {\n  .container {\n    padding: 0 2rem;\n  }\n}</code></pre></div>",
+            "hasDownload": false
+          },
+          {
+            "id": 7,
+            "number": 5,
+            "title": "Advanced Topic 5: Accessibility",
+            "duration": "9:50",
+            "contentType": "text",
+            "videoUrl": "https://www.youtube.com/embed/tbCcHqgwiBA",
+            "resourceUrl": "#download-link-10",
+            "content": "<div class=\"rich-content p-4 md:p-8\"><h2>Web Accessibility Best Practices</h2><p>This video covers accessibility best practices to ensure your designs are usable by everyone, including people with disabilities. Accessibility is not just a nice-to-have, it's essential.</p><img src=\"https://placehold.co/800x400/c6f6d5/276749?text=Accessibility+Icons\" alt=\"Accessibility Icons\" /><h3>Key Accessibility Principles:</h3><ul class=\"list-disc pl-6\"><li>Keyboard navigation support</li><li>Screen reader compatibility</li><li>Proper semantic HTML</li><li>Color contrast compliance</li><li>Focus indicators</li></ul><h3>ARIA Example:</h3><pre><code class=\"language-html\"><button aria-label=\"Close dialog\" aria-describedby=\"dialog-desc\">\n  <span id=\"dialog-desc\">This dialog contains important information</span>\n  ×\n</button></code></pre></div>",
+            "hasDownload": false
+          },
+          {
+            "id": 8,
+            "number": 6,
+            "title": "Advanced Topic 6: Microinteractions",
+            "duration": "7:40",
+            "contentType": "video",
+            "videoType": "youtube",
+            "videoUrl": "https://www.youtube.com/embed/RtPnVtXw6HU",
+            "resourceUrl": "#download-link-11",
+            "content": "<div class=\"rich-content p-4 md:p-8\"><h2>Microinteractions Design</h2><p>This video explores microinteractions - those small, contained product moments that accomplish a single task. They provide feedback and make interfaces feel more responsive and alive.</p><h3>Components of Microinteractions:</h3><ul class=\"list-disc pl-6\"><li>Trigger - what starts the interaction</li><li>Rules - what happens during the interaction</li><li>Feedback - how the system shows what's happening</li><li>Loops & Modes - what happens when the interaction ends</li></ul><h3>Example - Like Button Animation:</h3><pre><code class=\"language-css\">.like-button:active {\n  transform: scale(0.8);\n  transition: transform 0.1s;\n}\n\n.like-button.liked::before {\n  content: '❤️';\n  animation: heartBeat 0.3s;\n}</code></pre></div>",
+            "hasDownload": false
+          },
+          {
+            "id": 9,
+            "number": 7,
+            "title": "Advanced Topic 7: Design Systems",
+            "duration": "12:00",
+            "contentType": "text",
+            "videoUrl": "https://www.youtube.com/embed/1C6z8Q5qGqc",
+            "resourceUrl": "#download-link-12",
+            "content": "<div class=\"rich-content p-4 md:p-8\"><h2>Introduction to Design Systems</h2><p>This video introduces design systems and how they help maintain consistency across products. A design system is a collection of reusable components, guided by clear standards.</p><img src=\"https://placehold.co/800x400/bee3f8/2b6cb0?text=Design+System+Components\" alt=\"Design System Components\" /><h3>Benefits of Design Systems:</h3><ul class=\"list-disc pl-6\"><li>Consistency across all products</li><li>Faster design and development</li><li>Better collaboration between teams</li><li>Scalable and maintainable codebase</li></ul><h3>Core Components:</h3><ul class=\"list-disc pl-6\"><li>Design tokens (colors, typography, spacing)</li><li>Component library</li><li>Style guide and documentation</li><li>Usage guidelines and best practices</li></ul></div>",
+            "hasDownload": false
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "title": "Chapter 3: UI Patterns",
+        "videos": [
+          {
+            "id": 10,
+            "number": 1,
+            "title": "UI Patterns: Cards and Lists",
+            "duration": "7:30",
+            "contentType": "text",
+            "videoUrl": "https://www.youtube.com/embed/rW1lQhtcZMg",
+            "resourceUrl": "#download-link-6",
+            "content": "<div class=\"rich-content p-4 md:p-8\"><h2>UI Patterns: Cards and Lists</h2><p>This video covers common UI patterns such as cards and lists, and how to use them effectively in your designs. These patterns help organize information in scannable, digestible formats.</p><img src=\"https://placehold.co/800x400/fefcbf/744210?text=Cards+and+Lists\" alt=\"Cards and Lists Examples\" /><h3>When to Use Cards:</h3><ul class=\"list-disc pl-6\"><li>Displaying related information with mixed content</li><li>Creating a grid or masonry layout</li><li>Grouping related items together</li><li>When you need consistent spacing and alignment</li></ul><h3>When to Use Lists:</h3><ul class=\"list-disc pl-6\"><li>Displaying sequential or hierarchical information</li><li>Simple item comparisons</li><li>Navigation menus</li><li>Content that needs to be scannable</li></ul></div>",
+            "hasDownload": false
+          },
+          {
+            "id": 11,
+            "number": 2,
+            "title": "UI Patterns: Modals and Drawers",
+            "duration": "9:10",
+            "contentType": "video",
+            "videoType": "youtube",
+            "videoUrl": "https://www.youtube.com/embed/8QKOaTYvYUA",
+            "resourceUrl": "#download-link-7",
+            "content": "<div class=\"rich-content p-4 md:p-8\"><h2>UI Patterns: Modals and Drawers</h2><p>This video explores modals and drawers as overlay patterns for presenting content or actions without navigating away from the current context.</p><h3>Modals Best Practices:</h3><ul class=\"list-disc pl-6\"><li>Use for critical tasks that require user attention</li><li>Keep content concise and focused</li><li>Provide clear close actions</li><li>Ensure keyboard accessibility</li><li>Trap focus within the modal</li></ul><h3>Modal HTML Structure:</h3><pre><code class=\"language-html\"><div class=\"modal-overlay\" role=\"dialog\" aria-modal=\"true\">\n  <div class=\"modal-content\">\n    <h2>Modal Title</h2>\n    <p>Modal content...</p>\n    <button aria-label=\"Close modal\">×</button>\n  </div>\n</div></code></pre><h3>When to Use Drawers:</h3><ul class=\"list-disc pl-6\"><li>Navigation menus on mobile</li><li>Filters and search options</li><li>Supplementary information</li><li>Settings panels</li></ul></div>",
+            "hasDownload": false
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "title": "Chapter 4: Conclusion",
+        "videos": [
+          {
+            "id": 12,
+            "number": 1,
+            "title": "Course Wrap-up and Next Steps",
+            "duration": "3:10",
+            "contentType": "video",
+            "videoType": "youtube",
+            "videoUrl": "https://www.youtube.com/embed/YQHsXMglC9A",
+            "resourceUrl": "#download-link-4",
+            "content": "<div class=\"rich-content p-4 md:p-8\"><h2>Congratulations on Completing the Course!</h2><p>You've made it through the complete design fundamentals course. Let's recap what you've learned and discuss next steps for your design journey.</p><img src=\"https://placehold.co/600x300/d1fae5/047857?text=Course+Completion\" alt=\"Course Completion\" class=\"my-6 rounded-lg shadow\" /><h3>What You've Learned:</h3><ul class=\"list-disc pl-6 mb-4\"><li>Core design principles and fundamentals</li><li>Typography and color theory</li><li>Animation and microinteractions</li><li>Responsive design techniques</li><li>Accessibility best practices</li><li>Common UI patterns</li><li>Design systems introduction</li></ul><h3>Next Steps:</h3><ul class=\"list-disc pl-6\"><li>Practice with real projects</li><li>Study popular design systems (Material Design, Human Interface Guidelines)</li><li>Join design communities</li><li>Keep learning and stay updated with trends</li></ul><h3>Recommended Resources:</h3><ul class=\"list-disc pl-6\"><li><a href=\"https://www.figma.com/community\" target=\"_blank\" class=\"text-blue-600 underline\">Figma Community</a></li><li><a href=\"https://dribbble.com\" target=\"_blank\" class=\"text-blue-600 underline\">Dribbble</a></li><li><a href=\"https://www.behance.net\" target=\"_blank\" class=\"text-blue-600 underline\">Behance</a></li></ul></div>",
+            "hasDownload": false
+          }
+        ]
+      }
+    ]
+  }
+}
